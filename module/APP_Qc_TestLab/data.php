@@ -230,7 +230,7 @@ if ($load == 'searchAll') {
     $CallModel->SyteLine_Models();
     $QcTestLab = new QcTestLab();
     $QcTestLab->setConn($ConnSL);
-    $QcTestLab = $QcTestLab->ReportAll($from_stsno, $to_stsno, $do_num, $h_no, $size, $standard, $prod_FM_no, $prod_date);
+    $QcTestLab = $QcTestLab->ReportAll($from_stsno, $to_stsno, $do_num, $h_no, $size, $standard, $prod_FM_no, $prod_date, $inv_num);
     echo json_encode($QcTestLab); 
 }
 

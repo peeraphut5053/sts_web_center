@@ -92,7 +92,7 @@ from STS_QA_LAB inner join sts_po_qc
         }
     }
 
-    function ReportAll($from_stsno, $to_stsno, $do_num, $h_no, $size, $standard, $prod_FM_no, $prod_date){
+    function ReportAll($from_stsno, $to_stsno, $do_num, $h_no, $size, $standard, $prod_FM_no, $prod_date, $inv_num = null){
         $from_stsno = $from_stsno ?: null;
         $to_stsno = $to_stsno ?: null;
         $do_num = $do_num ?: null;
@@ -101,6 +101,7 @@ from STS_QA_LAB inner join sts_po_qc
         $standard = $standard ?: null;
         $prod_FM_no = $prod_FM_no ?: null;
         $prod_date = $prod_date ?: null;
+        $inv_num = $inv_num ?: null;
         
         $query = "EXEC STS_QA_MILLCERT_main
             @DONumStarting = " . ($do_num !== null ? "'$do_num'" : "null") . ",
@@ -110,7 +111,8 @@ from STS_QA_LAB inner join sts_po_qc
             @size = " . ($size !== null ? "'$size'" : "null") . ",
             @standard_sub = " . ($standard !== null ? "'$standard'" : "null") . ",
             @prod_FM_no = " . ($prod_FM_no !== null ? "'$prod_FM_no'" : "null") . ",
-            @prod_date = " . ($prod_date !== null ? "'$prod_date'" : "null");
+            @prod_date = " . ($prod_date !== null ? "'$prod_date'" : "null") . ",
+            @INVNum = " . ($inv_num !== null ? "'$inv_num'" : "null");
         
         $cSql = new SqlSrv();
         $rs0 = $cSql->SqlQuery($this->StrConn, $query);

@@ -146,6 +146,13 @@
 
     <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2  col-search mt-5">
         <div class="input-group">
+            <div class="input-group-addon">inv_num</div>
+            <input type="text" class="form-control txt-filter" id="inv_numR">
+        </div>
+    </div>
+
+    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2  col-search mt-5">
+        <div class="input-group">
             <div class="input-group-addon">Do_num</div>
             <input type="text" class="form-control txt-filter" id="do_numR">
         </div>
@@ -172,6 +179,7 @@
             <tr>
                 <!-- <th></th>
                     <th></th> -->
+                <th rowspan="2" class="bg-gray">inv_num</th>
                 <th rowspan="2" class="bg-gray">do_num</th>
                 <th rowspan="2" class="bg-gray">item</th>
                 <th rowspan="2" class="bg-gray">หมายเลข <br> ปฏิบัติการ</th>
@@ -429,8 +437,9 @@
         var prod_FM_no = $("#prod_FM_noR").val();
         var prod_date = $("#prod_dateR").val();
         var do_num = $("#do_numR").val();
+        var inv_num = $("#inv_numR").val();
 
-        if ((from_stsno == "") && (to_stsno == "") && (h_no == "") && (size == "") && (standard == "") && (prod_FM_no == "") && (prod_date == "") && (do_num == "")) {
+        if ((from_stsno == "") && (to_stsno == "") && (h_no == "") && (size == "") && (standard == "") && (prod_FM_no == "") && (prod_date == "") && (do_num == "") && (inv_num == "")) {
             $.alert("กรุณาเลือกช่วง STS_NO หรือป้อนรายละเอียดเพื่อกรองข้อมูล");
         } else {
             $.ajax({
@@ -451,6 +460,7 @@
                     "prod_FM_no": prod_FM_no,
                     "prod_date": prod_date,
                     "do_num": do_num,
+                    "inv_num": inv_num,
                 },
                 success: function (data) {
                     $("#DivTest").removeClass("hidden");
@@ -468,6 +478,10 @@
                         "bInfo": false,
 
                         "columns": [
+                            {
+                                "data": "inv_num",
+                                "className": "text-center",
+                            },
                             {
                                 "data": "do_num",
                                 "className": "text-center",
