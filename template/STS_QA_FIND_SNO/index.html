@@ -1,0 +1,514 @@
+<style>
+    :root {
+        --exo-navy: #0f3d6e;
+        --exo-blue: #0284c7;
+        --exo-blue-soft: #e0f2fe;
+        --exo-slate-900: #0f172a;
+        --exo-slate-700: #334155;
+        --exo-slate-500: #64748b;
+        --exo-border: #dbe3ee;
+        --exo-surface: #ffffff;
+        --exo-bg: #f8fafc;
+        --exo-amber-bg: #fef3c7;
+        --exo-amber-text: #92400e;
+        --exo-amber-border: #fde68a;
+    }
+
+    @keyframes exoFadeSlide {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .exo-wrapper {
+        padding: 4px 2px 12px 2px;
+        animation: exoFadeSlide 0.25s ease-out;
+    }
+
+    .exo-header {
+        background: linear-gradient(135deg, #ffffff 0%, #f1f7fd 100%);
+        border: 1px solid var(--exo-border);
+        border-left: 5px solid var(--exo-navy);
+        border-radius: 6px;
+        padding: 10px 16px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 4px rgba(15, 61, 110, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .exo-title-group {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .exo-header h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--exo-slate-900);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        letter-spacing: -0.2px;
+    }
+
+    .exo-header h1 .exo-icon-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        background: var(--exo-navy);
+        color: #ffffff;
+        font-size: 15px;
+    }
+
+    .exo-subtitle {
+        font-size: 13px;
+        color: #475569;
+        font-weight: 500;
+    }
+
+    .exo-badge-qa {
+        background: var(--exo-blue-soft);
+        color: var(--exo-navy);
+        border: 1px solid #bae6fd;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .exo-filter-card {
+        background: var(--exo-surface);
+        border: 1px solid var(--exo-border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .exo-filter-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .exo-filter-item {
+        flex: 1 1 180px;
+        min-width: 165px;
+    }
+
+    .exo-filter-item .input-group {
+        width: 100%;
+        display: table;
+    }
+
+    .exo-filter-card .input-group-addon {
+        background-color: #f1f5f9;
+        border-color: #94a3b8;
+        color: #1e293b;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 10px;
+        width: 1%;
+        white-space: nowrap;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+    }
+
+    .exo-filter-card .form-control {
+        border-color: #94a3b8;
+        font-size: 13.5px;
+        font-weight: 500;
+        height: 36px;
+        padding: 6px 10px;
+        width: 100%;
+        color: var(--exo-slate-900);
+        box-shadow: none;
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+        transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .exo-filter-card .form-control:focus {
+        border-color: var(--exo-blue);
+        box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+    }
+
+    .exo-btn-group {
+        display: flex;
+        gap: 6px;
+        flex: 0 0 auto;
+    }
+
+    .exo-btn-search {
+        background: var(--exo-navy);
+        border: 1px solid #0a2d52;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 13.5px;
+        height: 36px;
+        padding: 6px 16px;
+        border-radius: 4px;
+        white-space: nowrap;
+        transition: background 0.18s;
+    }
+
+    .exo-btn-search:hover,
+    .exo-btn-search:focus {
+        background: #0a2d52;
+        color: #ffffff;
+    }
+
+    .exo-btn-clear {
+        background: #ffffff;
+        border: 1px solid #94a3b8;
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 13.5px;
+        height: 36px;
+        padding: 6px 12px;
+        border-radius: 4px;
+        white-space: nowrap;
+        transition: background 0.18s, border-color 0.18s;
+    }
+
+    .exo-btn-clear:hover {
+        background: #f1f5f9;
+        border-color: #64748b;
+        color: var(--exo-slate-900);
+    }
+
+    .exo-table-card {
+        background: var(--exo-surface);
+        border: 1px solid var(--exo-border);
+        border-radius: 6px;
+        padding: 10px 14px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    #tblReport {
+        width: 100% !important;
+        margin-top: 6px !important;
+        border-color: #e2e8f0;
+    }
+
+    #tblReport thead th {
+        background-color: #0f3d6e;
+        color: #ffffff;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 13px;
+        font-weight: 600;
+        border-color: #1e4f85;
+        white-space: nowrap;
+        padding: 8px 14px;
+    }
+
+    #tblReport tbody tr:nth-child(odd) td {
+        background-color: #ffffff;
+    }
+
+    #tblReport tbody tr:nth-child(even) td {
+        background-color: #f8fafc;
+    }
+
+    #tblReport tbody tr:hover td {
+        background-color: #eff6ff;
+    }
+
+    #tblReport tbody td {
+        vertical-align: middle;
+        font-size: 13.5px;
+        line-height: 1.35;
+        color: #0f172a;
+        border-color: #e2e8f0;
+        white-space: nowrap;
+        padding: 5px 14px;
+    }
+
+    .exo-mono {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+    }
+
+    .exo-sno-badge {
+        display: inline-block;
+        background: var(--exo-amber-bg);
+        color: var(--exo-amber-text);
+        border: 1px solid var(--exo-amber-border);
+        border-radius: 4px;
+        padding: 1px 10px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        font-size: 13.5px;
+        letter-spacing: 0.3px;
+    }
+
+    .col-flt-page {
+        padding-top: 4px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="exo-wrapper">
+    <div class="exo-header">
+        <div class="exo-title-group">
+            <h1>
+                <span class="exo-icon-box"><i class="fa fa-ship"></i></span>
+                ค้นหาเหล็กม้วนส่งออก
+            </h1>
+            <span class="exo-subtitle">สืบค้นเลข SNO ตาม Invoice, ช่วงวันที่ และ PO</span>
+        </div>
+        <span class="exo-badge-qa">
+            <i class="fa fa-check-circle"></i> QA Export SNO
+        </span>
+    </div>
+
+    <div class="exo-filter-card">
+        <div class="exo-filter-grid">
+            <div class="exo-filter-item">
+                <div class="input-group">
+                    <div class="input-group-addon">INV เริ่ม</div>
+                    <input type="text" class="form-control txt-filter" id="invStart" placeholder="EX26000001">
+                </div>
+            </div>
+            <div class="exo-filter-item">
+                <div class="input-group">
+                    <div class="input-group-addon">INV สิ้นสุด</div>
+                    <input type="text" class="form-control txt-filter" id="invEnd" placeholder="EX26000099">
+                </div>
+            </div>
+            <div class="exo-filter-item">
+                <div class="input-group">
+                    <div class="input-group-addon">เลขที่ PO</div>
+                    <input type="text" class="form-control txt-filter" id="poNum" placeholder="PO25001389">
+                </div>
+            </div>
+            <div class="exo-filter-item">
+                <div class="input-group">
+                    <div class="input-group-addon">วันที่เริ่ม <span class="text-danger">*</span></div>
+                    <input type="text" class="form-control txt-filter" id="dateStart" placeholder="YYYY-MM-DD" autocomplete="off" required>
+                </div>
+            </div>
+            <div class="exo-filter-item">
+                <div class="input-group">
+                    <div class="input-group-addon">วันที่สิ้นสุด <span class="text-danger">*</span></div>
+                    <input type="text" class="form-control txt-filter" id="dateEnd" placeholder="YYYY-MM-DD" autocomplete="off" required>
+                </div>
+            </div>
+            <div class="exo-btn-group">
+                <button id="btnSearch" type="button" class="btn exo-btn-search">
+                    <i class="fa fa-search"></i>&nbsp;ค้นหา
+                </button>
+                <button id="btnClear" type="button" class="btn exo-btn-clear" onclick="ResetFilter()" title="ล้างค่าการค้นหา">
+                    <i class="fa fa-refresh"></i>&nbsp;ล้างค่า
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="exo-table-card">
+        <div class="table-responsive">
+            <table class="table table-condensed table-bordered table-striped table-hover" id="tblReport">
+                <thead>
+                    <tr>
+                        <th>วันที่ Invoice</th>
+                        <th>เลขที่ Invoice</th>
+                        <th>เลขที่ DO</th>
+                        <th>เลขที่ SNO</th>
+                        <th>เลขที่ Doc / Tag</th>
+                        <th>เลขที่ PO</th>
+                        <th>ผู้ขาย (Vendor)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodytblReport"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function GetStartOfYear() {
+        return new Date().getFullYear() + "-01-01";
+    }
+
+    $(function () {
+        $("#dateStart").val(GetStartOfYear());
+        $("#dateEnd").val(GetToday());
+
+        $("#dateStart, #dateEnd").datepicker({
+            dateFormat: 'yy-mm-dd'
+        });
+
+        $("#btnSearch").on("click", function () {
+            SearchExportCoilSNO();
+        });
+
+        $(".txt-filter").on("keypress", function (e) {
+            if (e.keyCode === 13) {
+                SearchExportCoilSNO();
+                return false;
+            }
+        });
+    });
+
+    function ResetFilter() {
+        $("#invStart").val("");
+        $("#invEnd").val("");
+        $("#poNum").val("");
+        $("#dateStart").val(GetStartOfYear());
+        $("#dateEnd").val(GetToday());
+    }
+
+    function SearchExportCoilSNO() {
+        var invStart = $.trim($("#invStart").val());
+        var invEnd = $.trim($("#invEnd").val());
+        var dateStart = $.trim($("#dateStart").val());
+        var dateEnd = $.trim($("#dateEnd").val());
+        var poNum = $.trim($("#poNum").val());
+
+        if (!dateStart || !dateEnd) {
+            $.alert("กรุณาระบุวันที่เริ่มต้นและวันที่สิ้นสุด");
+            if (!dateStart) {
+                $("#dateStart").focus();
+            } else {
+                $("#dateEnd").focus();
+            }
+            return;
+        }
+
+        if (dateStart > dateEnd) {
+            $.alert("วันที่เริ่มต้นต้องไม่มากกว่าวันที่สิ้นสุด");
+            return;
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: "././module/STS_QA_FIND_SNO/data.php",
+            dataType: 'json',
+            beforeSend: function () {
+                $("#btnSearch").prop("disabled", true).html("<i class='fa fa-spinner fa-spin'></i>&nbsp;กำลังค้นหา...");
+                if ($.fn.loading) {
+                    $('#tblReport').loading();
+                }
+            },
+            data: {
+                load: "ajax",
+                invStart: invStart,
+                invEnd: invEnd,
+                dateStart: dateStart,
+                dateEnd: dateEnd,
+                poNum: poNum
+            },
+            success: function (data) {
+                var rows = Array.isArray(data) ? data : [];
+
+                if ($.fn.DataTable.isDataTable('#tblReport')) {
+                    $('#tblReport').DataTable().destroy();
+                }
+
+                $('#tblReport').DataTable({
+                    data: rows,
+                    autoWidth: false,
+                    columns: [
+                        {
+                            data: "inv_date",
+                            width: "110px",
+                            className: "text-center exo-mono",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "uf_invoice_no",
+                            width: "125px",
+                            className: "text-center exo-mono",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "do_num",
+                            width: "125px",
+                            className: "text-center exo-mono",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "qa_sts_no",
+                            width: "110px",
+                            className: "text-center",
+                            defaultContent: "-",
+                            render: function (val) {
+                                if (!val) return "-";
+                                return '<span class="exo-sno-badge">' + $('<div>').text(val).html() + '</span>';
+                            }
+                        },
+                        {
+                            data: "doc_no",
+                            width: "155px",
+                            className: "text-center exo-mono",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "po_num",
+                            width: "120px",
+                            className: "text-center exo-mono",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "vendor_name",
+                            className: "text-left",
+                            defaultContent: "-"
+                        }
+                    ],
+                    paging: false,
+                    order: [[0, "desc"], [1, "asc"]],
+                    dom: "<'row'<'col-md-6'B><'col-md-6 text-right col-flt-page'f>>" +
+                         "<'row'<'col-md-12'tr>>" +
+                         "<'row'<'col-md-12 text-left'i>>",
+                    buttons: [
+                        {
+                            extend: 'print',
+                            text: "<i class='fa fa-print'></i>&nbsp;Print",
+                            title: 'ค้นหาเหล็กม้วนส่งออก'
+                        },
+                        {
+                            extend: 'excel',
+                            text: "<i class='fa fa-file-excel-o'></i>&nbsp;Excel",
+                            title: 'ค้นหาเหล็กม้วนส่งออก'
+                        }
+                    ],
+                    language: {
+                        emptyTable: "ไม่พบข้อมูลเหล็กม้วนส่งออกตามเงื่อนไขที่ระบุ",
+                        zeroRecords: "ไม่พบข้อมูลที่ตรงกับคำค้นหา"
+                    }
+                });
+            },
+            error: function (e) {
+                console.error("STS_QA_FIND_SNO error:", e);
+                $.alert("เกิดข้อผิดพลาดในการดึงข้อมูล กรุณาลองใหม่อีกครั้ง");
+            },
+            complete: function () {
+                if ($.fn.loading) {
+                    $('#tblReport').loading("stop");
+                }
+                $("#btnSearch").prop("disabled", false).html("<i class='fa fa-search'></i>&nbsp;ค้นหา");
+            }
+        });
+    }
+</script>

@@ -759,7 +759,40 @@ left join vendaddr_mst ven on ven.vend_num = po.vend_num
         return $rs;
     }
 
-
+    function FindExportCoilSNO($invStart, $invEnd, $dateStart, $dateEnd, $poNum) {
+        $query = "EXEC [dbo].[STS_QA_findSNO]
+            @INVNumStarting = ?,
+            @INVNumENDING = ?,
+            @DateStarting = ?,
+            @DateEnding = ?,
+            @POnum = ?";
+        $params = array(
+            $invStart !== "" ? $invStart : null,
+            $invEnd !== "" ? $invEnd : null,
+            $dateStart !== "" ? $dateStart : null,
+            $dateEnd !== "" ? $dateEnd : null,
+            $poNum !== "" ? $poNum : null
+        );
+        $stmt = sqlsrv_query($this->StrConn, $query, $params);
+        if ($stmt === false) {
+            return array();
+        }
+        $rows = array();
+        do {
+            if (sqlsrv_num_fields($stmt) > 0) {
+                while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+                    foreach ($row as $k => $v) {
+                        if ($v instanceof DateTimeInterface) {
+                            $row[$k] = $v->format('Y-m-d');
+                        }
+                    }
+                    $rows[] = $row;
+                }
+            }
+        } while (sqlsrv_next_result($stmt));
+        sqlsrv_free_stmt($stmt);
+        return $rows;
+    }
 
 }
 ?>
