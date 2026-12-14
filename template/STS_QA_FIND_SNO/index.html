@@ -434,7 +434,14 @@
                             data: "inv_date",
                             width: "110px",
                             className: "text-center exo-mono",
-                            defaultContent: "-"
+                            defaultContent: "-",
+                            render: function (val, type) {
+                                if (!val) return "-";
+                                if (type === "display" || type === "filter") {
+                                    return typeof moment !== "undefined" ? moment(val).format("DD/MM/YYYY") : val;
+                                }
+                                return val;
+                            }
                         },
                         {
                             data: "uf_invoice_no",
