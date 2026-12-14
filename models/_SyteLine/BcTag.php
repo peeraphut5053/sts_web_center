@@ -579,7 +579,7 @@ order by id desc";
 
     Function STS_qty_move_hrd_Truck() {
         $cSql = new SqlSrv();
-        $query = "select top 1000 doc_num, loc, create_date, doc_type, destination, round FROM STS_qty_move_hrd where doc_type in ('Truck','Boat','Cont') order by doc_num desc ";
+        $query = "select top 2000 doc_num, loc, create_date, doc_type, destination, round FROM STS_qty_move_hrd where doc_type in ('Truck','Boat','Cont') order by doc_num desc ";
         $rs = $cSql->SqlQuery($this->StrConn, $query);
         array_splice($rs, count($rs) - 1, 1);
         return $rs;
