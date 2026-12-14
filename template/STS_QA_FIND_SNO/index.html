@@ -210,14 +210,15 @@
         border-color: #e2e8f0;
     }
 
-    #tblReport thead th {
-        background-color: #0f3d6e;
-        color: #ffffff;
+    #tblReport thead th,
+    .exo-table-card .dataTables_scrollHead thead th {
+        background-color: #0f3d6e !important;
+        color: #ffffff !important;
         text-align: center;
         vertical-align: middle;
         font-size: 13px;
         font-weight: 600;
-        border-color: #1e4f85;
+        border-color: #1e4f85 !important;
         white-space: nowrap;
         padding: 8px 14px;
     }
@@ -484,6 +485,9 @@
                         }
                     ],
                     paging: false,
+                    scrollY: "58vh",
+                    scrollCollapse: true,
+                    scrollX: true,
                     order: [[0, "desc"], [1, "asc"]],
                     dom: "<'row'<'col-md-6'B><'col-md-6 text-right col-flt-page'f>>" +
                          "<'row'<'col-md-12'tr>>" +
