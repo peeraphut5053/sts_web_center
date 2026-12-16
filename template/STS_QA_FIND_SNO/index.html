@@ -340,6 +340,8 @@
                         <th>เลขใบขนขาเข้า</th>
                         <th>เลขที่ PO</th>
                         <th>ผู้ขาย (Vendor)</th>
+                        <th>Item</th>
+                        <th>ประเทศผู้ผลิต</th>
                     </tr>
                 </thead>
                 <tbody id="tbodytblReport"></tbody>
@@ -487,6 +489,18 @@
                         },
                         {
                             data: "vendor_name",
+                            className: "text-left",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "item",
+                            width: "250px",
+                            className: "text-center exo-mono",
+                            defaultContent: "-"
+                        },
+                        {
+                            data: "country",
+                            width: "160px",
                             className: "text-left",
                             defaultContent: "-"
                         }
